@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carroll County Auto Detailing Directory | NH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .search-filter {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .town-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .town-header {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .business-card {
+            background: #f8f9fa;
+            border-left: 4px solid #764ba2;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .business-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .business-name {
+            color: #333;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .business-category {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 15px;
+            padding: 5px 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .business-info {
+            margin: 10px 0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            display: inline-block;
+            width: 80px;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-phone {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-phone:hover {
+            background: #218838;
+        }
+
+        .btn-website {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-website:hover {
+            background: #764ba2;
+        }
+
+        .btn-quote {
+            background: #ffc107;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .btn-quote:hover {
+            background: #e0a800;
+        }
+
+        .mobile-badge {
+            background: #17a2b8;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .town-header {
+                font-size: 1.4em;
+            }
+
+            .business-name {
+                font-size: 1.2em;
+            }
+
+            .contact-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚗 Carroll County Auto Detailing</h1>
+            <p class="subtitle">Your Complete Guide to Professional Auto Detailing in Carroll County, NH</p>
+        </header>
+
+        <div class="search-filter">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search by town, business name, or service type...">
+        </div>
+
+        <div id="businessList">
+            <!-- Bartlett -->
+            <div class="town-section" data-town="bartlett">
+                <h2 class="town-header">📍 Bartlett</h2>
+                <div class="business-card">
+                    <div class="business-name">Galante's Auto Sales</div>
+                    <div class="business-category">Used car dealership offering full interior/exterior detail services</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">827 US Route 302, Bartlett, NH 03812</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 374-6660</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6033746660" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://galanteauto.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 374-6660 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conway -->
+            <div class="town-section" data-town="conway">
+                <h2 class="town-header">📍 Conway</h2>
+                
+                <div class="business-card">
+                    <div class="business-name">Between The Lines Detailing</div>
+                    <div class="business-category">Full-service auto detailing shop (interior & exterior)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">252 West Main St, Conway, NH 03818</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 662-6232</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6036626232" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 662-6232 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Jay's Auto Detailing</div>
+                    <div class="business-category">Full-service auto detailing (professional interior/exterior cleaning)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">984 White Mountain Hwy, Ste B, North Conway, NH 03860</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 986-7907</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6039867907" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 986-7907 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Every Last Detail by Jim <span class="mobile-badge">MOBILE</span></div>
+                    <div class="business-category">Independent auto detailer (mobile/appointment-based interior & exterior detailing)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">6 Sarro Lane, Conway, NH 03818</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(508) 951-9095</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:5089519095" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (508) 951-9095 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Fix It Services Plus</div>
+                    <div class="business-category">Handyman & small-engine repair service offering auto detailing (interiors/exteriors)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">54B Mudgett Rd, Center Conway, NH 03813</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 651-8006</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6036518006" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 651-8006 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Redstone Auto Sales & Service</div>
+                    <div class="business-category">Auto repair/sales center that offers detailing and reconditioning services</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">159 East Conway Rd, Center Conway, NH 03813</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 207-2685</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6032072685" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://redstoneautos.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 207-2685 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">T7 Ceramic Coatings & Detailing <span class="mobile-badge">MOBILE</span></div>
+                    <div class="business-category">Mobile detailing & ceramic coating specialist (on-location service)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Service:</span> <span class="info-value">Mobile Service (North Conway, NH)</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(706) 621-8341</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:7066218341" class="btn btn-phone">📞 Call Now</a>
+                        <a href="https://t7detailing.square.site" target="_blank" class="btn btn-website">🌐 Book Online</a>
+                        <button class="btn btn-quote" onclick="alert('Visit t7detailing.square.site to book!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Moultonborough -->
+            <div class="town-section" data-town="moultonborough">
+                <h2 class="town-header">📍 Moultonborough</h2>
+                <div class="business-card">
+                    <div class="business-name">The Mobile Detailing Co., LLC <span class="mobile-badge">MOBILE</span></div>
+                    <div class="business-category">Mobile auto detailing service (serving Lakes Region – interior/exterior, ceramic coatings, etc.)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">1173 Whittier Hwy, Moultonborough, NH 03254</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 998-6080</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6039986080" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 998-6080 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ossipee -->
+            <div class="town-section" data-town="ossipee">
+                <h2 class="town-header">📍 Ossipee</h2>
+                
+                <div class="business-card">
+                    <div class="business-name">All In The Detail</div>
+                    <div class="business-category">Auto detailing and reconditioning service (cars, trucks, motorcycles, heavy equipment)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">1601 Route 16, Center Ossipee, NH 03814</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 733-8389</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6037338389" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 733-8389 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Xtreme Auto Detailing & Ceramic Coating Services</div>
+                    <div class="business-category">Full-service auto detailing and ceramic coating studio (interior/exterior detailing, paint protection)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">1650 Route 16, Ossipee, NH 03814</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 733-9242</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6037339242" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://xtremeautodetailingnh.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 733-9242 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tamworth -->
+            <div class="town-section" data-town="tamworth">
+                <h2 class="town-header">📍 Tamworth</h2>
+                <div class="business-card">
+                    <div class="business-name">The Detail Shop</div>
+                    <div class="business-category">Full-service detailing center (interior detailing, exterior detailing, paint correction, ceramic coatings) - Division of Premiere Motorsports</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">129 Ossipee Lake Rd, Tamworth, NH 03886</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 332-9112</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6033329112" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://thedetailshopnh.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 332-9112 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wakefield -->
+            <div class="town-section" data-town="wakefield">
+                <h2 class="town-header">📍 Wakefield</h2>
+                
+                <div class="business-card">
+                    <div class="business-name">Gold Star Detailing <span class="mobile-badge">MOBILE</span></div>
+                    <div class="business-category">Mobile auto detailing service (veteran-owned, interior & exterior detailing)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Service:</span> <span class="info-value">Mobile Service (Wakefield, NH)</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 312-5414</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6033125414" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 312-5414 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">Wet and Wild Detailing <span class="mobile-badge">MOBILE</span></div>
+                    <div class="business-category">Mobile detailing service (interior/exterior auto detailing; also boats/RVs)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Location:</span> <span class="info-value">East Wakefield, NH 03830</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(978) 605-3264</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:9786053264" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://wetandwilddetailing.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (978) 605-3264 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wolfeboro -->
+            <div class="town-section" data-town="wolfeboro">
+                <h2 class="town-header">📍 Wolfeboro</h2>
+                
+                <div class="business-card">
+                    <div class="business-name">Wolfeboro Car Wash & Executive Detail</div>
+                    <div class="business-category">Full-service car wash and detailing center (auto & marine detailing by appointment, paint correction, etc.)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">35 Center St, Wolfeboro, NH 03894</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 941-0123</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6039410123" class="btn btn-phone">📞 Call Now</a>
+                        <a href="http://executivedetailnh.com" target="_blank" class="btn btn-website">🌐 Visit Website</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 941-0123 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+
+                <div class="business-card">
+                    <div class="business-name">CMP Auto Detailing LLC</div>
+                    <div class="business-category">Independent auto detailing shop (interior cleaning, exterior polishing, paint protection services)</div>
+                    <div class="business-info">
+                        <div><span class="info-label">Address:</span> <span class="info-value">509 South Main St, Wolfeboro, NH 03894</span></div>
+                        <div><span class="info-label">Phone:</span> <span class="info-value">(603) 986-1955</span></div>
+                    </div>
+                    <div class="contact-buttons">
+                        <a href="tel:6039861955" class="btn btn-phone">📞 Call Now</a>
+                        <button class="btn btn-quote" onclick="alert('Call (603) 986-1955 to request a quote!')">Get Quote</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="noResults" class="no-results" style="display: none;">
+            <p>No detailing services found matching your search. Try different keywords!</p>
+        </div>
+
+        <footer>
+            <p>📞 Contact businesses directly for current pricing and availability</p>
+            <p>💼 All information compiled from verified business sources in Carroll County, NH</p>
+        </footer>
+    </div>
+
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const businessList = document.getElementById('businessList');
+        const noResults = document.getElementById('noResults');
+
+        searchBox.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const townSections = businessList.querySelectorAll('.town-section');
+            let hasVisibleResults = false;
+
+            townSections.forEach(section => {
+                const townName = section.getAttribute('data-town');
+                const businessCards = section.querySelectorAll('.business-card');
+                let hasVisibleCards = false;
+
+                businessCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        card.style.display = 'block';
+                        hasVisibleCards = true;
+                        hasVisibleResults = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (hasVisibleCards || townName.includes(searchTerm)) {
+                    section.style.display = 'block';
+                    if (townName.includes(searchTerm)) {
+                        businessCards.forEach(card => {
+                            card.style.display = 'block';
+                            hasVisibleResults = true;
+                        });
+                    }
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+
+            if (hasVisibleResults) {
+                businessList.style.display = 'block';
+                noResults.style.display = 'none';
+            } else {
+                businessList.style.display = 'none';
+                noResults.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
